@@ -7,7 +7,7 @@ const authMiddleware = require("../middlewares/auth.middleware.js")
 const router = express.Router()
 
 router.delete("/completed", authMiddleware, taskController.clearAllCompletedTask)
-router.patch("/complete", authMiddleware, validate(taskValidation.updateTaskStatus), taskController.updateTaskStatus)
+router.patch("/status/update", authMiddleware, validate(taskValidation.updateTaskStatus), taskController.updateTaskStatus)
 router.get("/dashboard", authMiddleware, taskController.dashboardStats)
 router.post("/create", authMiddleware, validate(taskValidation.createTask), taskController.createTask)
 router.put("/update/:id", authMiddleware, validate(taskValidation.updateTask), taskController.updateTask)
